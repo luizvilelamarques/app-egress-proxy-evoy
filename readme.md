@@ -1,31 +1,31 @@
-# PoC: Governança e Resiliência de Saída com Envoy Proxy (RUPE ↔ SICC)
+# PoC: Governança e Resiliência de Saída com Envoy Proxy
 
-## 📌 Contexto de Negócio (TJMG)
-Esta Prova de Conceito (PoC) aborda o problema de **Efeito Cascata** em integrações críticas do TJMG. 
-No cenário atual, quando o **SICC (On-Premise)** apresenta lentidão, o **RUPE (OCI)** esgota seu pool de threads do JBoss, causando indisponibilidade total do sistema, mesmo para funcionalidades que não dependem do SICC.
+## 📌 Contexto Técnico
+Esta Prova de Conceito (PoC) demonstra a mitigação do **Efeito Cascata** em integrações entre sistemas distribuídos. 
+Em cenários de alta latência em serviços externos ou legados, o sistema de origem pode esgotar seu pool de threads, causando indisponibilidade total, mesmo para funcionalidades que não dependem da integração afetada.
 
-A solução proposta utiliza o **Envoy Proxy** como um *Egress Sidecar* para implementar governança e blindagem de recursos.
+A solução utiliza o **Envoy Proxy** como um *Egress Sidecar* para implementar governança de tráfego e blindagem de recursos através de resiliência ativa.
+
+
 
 ## 🏗️ Arquitetura da PoC
-A infraestrutura é composta por três containers Docker:
+A infraestrutura é composta por três containers Docker que simulam um ambiente de produção resiliente:
 
-1.  **Sistema A (RUPE):** Aplicação PHP 8.2-CLI simulando o JBoss.
-2.  **Envoy Sidecar:** Proxy de governança interceptando o tráfego de saída.
-3.  **Sistema B (SICC):** API simulada com comportamento instável (latência e falhas).
-
-
+1.  **Sistema de Origem:** Aplicação simulando o consumo de recursos e dependência de serviços externos.
+2.  **Envoy Sidecar:** Proxy de governança que intercepta e gerencia todo o tráfego de saída.
+3.  **Sistema de Destino:** API simulada com comportamento instável (latência variável e falhas intermitentes).
 
 ## 🛠️ Tecnologias
 - **Envoy Proxy v1.28**
 - **Docker & Docker Compose**
-- **PHP 8.2** (Sistema de Origem e Destino)
-- **Python 3** (Script de Stress Test)
+- **PHP 8.2** (Simulação de serviços de origem e destino)
+- **Python 3** (Script de Telemetria e Stress Test)
 
 ## 🚀 Como Executar
 
 ### 1. Requisitos
 - Docker e Docker Compose instalados.
-- Python 3 instalado (para o script de estresse).
+- Python 3 instalado (para execução do script de estresse).
 
 ### 2. Subir o ambiente
 ```bash
